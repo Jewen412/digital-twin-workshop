@@ -80,9 +80,11 @@ def build_initial_equipment() -> Dict[str, Equipment]:
     equipments: Dict[str, Equipment] = {}
     for st in config.INITIAL_STATIONS:
         cap = config.EQUIPMENT_CAPABILITY.get(st["id"], [])
+        # 传感器信号清单来自工位配置，初始值置空，待 MQTT 读数填充
+        sensors = {sig: None for sig in st.get("sensors", [])}
         equipments[st["id"]] = Equipment(
             station_id=st["id"], kind=st["kind"], x=st["x"], y=st["y"],
-            capability=cap,
+            capability=cap, sensors=sensors,
         )
     return equipments
 
