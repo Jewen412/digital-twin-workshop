@@ -11,6 +11,7 @@ digital_twin_workshop/
 ├── data/                    # 运行生成的 JSON / CSV 交付物
 ├── reports/                 # validation_report.txt
 ├── docs/
+│   ├── screenshots/         # 仪表板截图（本地生成，见 1.2）
 │   ├── 01_评分与交付物解读清单.md
 │   └── 02_四人分工与制作计划.md
 ├── scripts/
@@ -29,6 +30,7 @@ digital_twin_workshop/
 │   ├── replan.py            # 禁用设备 + 三类重优化 -> replan_log.csv
 │   ├── dashboard.py         # Flask + matplotlib 实时仪表板
 │   ├── generate_layout_dxf.py# 生成标准样例工厂布局 DXF（占位真实图纸）
+│   ├── capture_dashboard_screens.py# 生成仪表板正常/告警两态截图
 │   ├── validation_report.py# 生成 validation_report.txt
 │   └── run_digital_twin.py  # 集成入口（一键启动 + 优雅关闭）
 ├── requirements.txt
@@ -55,6 +57,13 @@ python scripts/generate_layout_dxf.py   # 生成 config/factory_layout.dxf（占
 ```
 拿到真实图纸后，把 DXF 放入 `config/` 或 `data/`（命名 `factory_layout.dxf`）即可被 `dxf_extract.py` 自动读取。
 
+### 1.2 生成仪表板截图
+```powershell
+python scripts/capture_dashboard_screens.py
+# 输出 docs/screenshots/dashboard_normal.png（正常）
+#          docs/screenshots/dashboard_alarm.png （告警 · CNC-02 已禁用）
+```
+
 ### 2. 一键启动全流程（提取 + 优化 + MQTT + 监控 + 仪表板）
 ```powershell
 python scripts/run_digital_twin.py
@@ -76,6 +85,7 @@ python scripts/run_digital_twin.py
 | sensor_log.csv | data/ | mqtt_handler.py |
 | replan_log.csv | data/ | monitor.py / replan.py |
 | validation_report.txt | reports/ | validation_report.py |
+| dashboard_normal.png / dashboard_alarm.png | docs/screenshots/ | capture_dashboard_screens.py |
 | digital_twin_demo.mp4 | 根目录 | 仪表板 30 秒录屏（待补） |
 | Capstone3_Report.pdf | 根目录 | 结业报告（待补） |
 | Peer_Review_Form.md | 根目录 | 同行评审（待补） |
@@ -84,6 +94,6 @@ python scripts/run_digital_twin.py
 
 1. 四人分工已落实：黄伟翔、张亚鹏、裴锦龙、凌啸宇（详见 docs/02）；
 2. 工厂布局 DXF 接入：已用 `generate_layout_dxf.py` 生成占位样例并跑通提取链路；拿到真实图纸后替换同名 DXF 即可；
-3. 仪表板三态截图 + 30 秒录屏；
+3. 仪表板正常/告警截图已生成；剩余 30 秒录屏；
 4. 结业报告 PDF（章节 + 架构图 + 截图）；
 5. 同行评审表。
