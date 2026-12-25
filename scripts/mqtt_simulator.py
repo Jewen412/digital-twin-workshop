@@ -44,11 +44,17 @@ class MqttSimulator:
     # --- 数据生成 -------------------------------------------------------
     def _gen_reading(self, dev_id: str, signal: str) -> str:
         if signal == "temperature":
-            return round(random.uniform(35.0, 80.0), 2)
+            # 多数时间处于健康区间 38~62℃，约 10% 概率出现高温尖峰（≥阈值）
+            if random.random() < 0.10:
+                return round(random.uniform(75.0, 80.0), 2)
+            return round(random.uniform(38.0, 62.0), 2)
         if signal == "vibration":
-            return round(random.uniform(0.5, 5.0), 2)
-        return random.choice([config.HEALTHY_STATUS, config.HEALTHY_STATUS,
-                               config.HEALTHY_STATUS, config.FAULT_STATUS])
+            # 多数时间 0.6~3.0 mm/s，约 10% 概率出现振动尖峰（≥阈值）
+            if random.random() < 0.10:
+                return round(random.uniform(4.5, 5.0), 2)
+            return round(random.uniform(0.6, 3.0), 2)
+        # 状态：约 15% 概率故障(fault)，其余正常运行
+        return config.FAULT_STATUS if random.random() < 0.15 else config.HEALTHY_STATUS
 
     def _topic(self, dev_id: str, signal: str) -> str:
         kind = self.equipments[dev_id].kind
