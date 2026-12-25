@@ -2,8 +2,13 @@
 """
 process_optimize.py —— 工艺路径优化（评分 C 之一）
 =====================================================================
-目标：为每个工单的工序序列选择加工设备，使总加工 + 转运代价最小。
-状态编码：(工单索引, 工序索引, 上一台设备id)；动作为当前工序选择可行设备。
+目标：在工厂状态图上用 A* 搜索，为每个工单的工序序列选择加工设备，
+使总加工 + 转运代价最小。
+
+状态：(工单索引, 工序索引, 上一台设备id) —— 即各工单已完成的工序进度；
+边权：当前工序加工时间 + 工位间转运时间；
+启发函数 h：剩余工序最短加工时间之和（下界只计加工时间、不计转运，可采纳）；
+告警重优化：被禁用/隔离的设备节点不进入可行设备集合，重新搜索；
 输出：process_plan.csv（工序序列 + 设备 + 加工/转运时间）。
 """
 
@@ -50,13 +55,15 @@ def optimize_process(orders: List[WorkOrder],
         return order_idx >= len(orders)
 
     def heuristic(state):
-        # 剩余工序粗估：剩余工序数 × 平均加工时间（可采纳下界）
+        # 启发 h：剩余工序最短加工时间之和（下界，不计转运，保证可采纳）。
+        # 对当前工单从 step_idx 起，其余工单从第 0 道工序起，累加各自加工时间。
         order_idx, step_idx, _ = state
-        remain = 0
+        remain_process = 0.0
         for k in range(order_idx, len(orders)):
             start = step_idx if k == order_idx else 0
-            remain += max(0, len(orders[k].steps) - start)
-        return remain * 5.0
+            for step in orders[k].steps[start:]:
+                remain_process += step.process_time
+        return remain_process
 
     start = _state_key(0, 0, None)
     result = astar_search(start, neighbors, is_goal, heuristic,
