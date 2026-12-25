@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source": "fallback",
+    "source": "factory_layout.dxf",
     "device_count": 8,
     "description": "数字孪生车间工厂布局：4 CNC + 1 CMM + 原料缓冲 + 成品输送 + 仓储"
   },
