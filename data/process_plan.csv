@@ -1,0 +1,11 @@
+order_id,seq,operation,equipment_id,process_time,transport_time
+WO-1001,1,turning,CNC-04,12.0,0.0
+WO-1001,2,milling,CNC-04,18.0,0.0
+WO-1001,3,inspection,CMM-01,6.0,8.39
+WO-1002,1,milling,CNC-02,15.0,0.0
+WO-1002,2,drilling,CNC-02,10.0,0.0
+WO-1002,3,inspection,CMM-01,6.0,8.39
+WO-1003,1,drilling,CNC-01,8.0,0.0
+WO-1003,2,milling,CNC-01,14.0,0.0
+WO-1004,1,turning,CNC-04,10.0,0.0
+WO-1004,2,inspection,CMM-01,5.0,8.39

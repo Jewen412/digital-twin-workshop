@@ -1,0 +1,9 @@
+rank,direction,order_id,station_id,sequence_reason
+1,OUT,WO-1001,RAW-01,原料先出库上料
+2,OUT,WO-1002,RAW-01,原料先出库上料
+3,OUT,WO-1003,RAW-01,原料先出库上料
+4,OUT,WO-1004,RAW-01,原料先出库上料
+5,IN,WO-1001,FIN-01,成品完工回库
+6,IN,WO-1002,FIN-01,成品完工回库
+7,IN,WO-1003,FIN-01,成品完工回库
+8,IN,WO-1004,FIN-01,成品完工回库

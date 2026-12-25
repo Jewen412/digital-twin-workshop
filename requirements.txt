@@ -1,0 +1,10 @@
+# 数字孪生车间 Capstone3 —— Python 依赖
+# 安装：pip install -r requirements.txt
+
+ezdxf>=1.1.0          # DXF 工厂布局解析
+paho-mqtt>=1.6.1      # MQTT 发布/订阅
+numpy>=1.26           # 调度状态空间与计算
+shapely>=2.0          # 工位区域几何查询
+matplotlib>=3.8        # 布局图 / 传感器趋势图
+flask>=3.0             # 仪表板 Web 服务
+pandas>=2.0           # 数据表处理（可选，CSV 读写已用标准库兜底）

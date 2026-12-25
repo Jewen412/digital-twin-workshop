@@ -1,0 +1,14 @@
+[PASS] 设备数量 ≥ 4 (8 台)
+[PASS] 调度可行性检查通过
+[PASS] 工艺路径 A* 有解 代价=129.17
+[PASS] 工艺路径优于贪心基线
+[PASS] 加工优先级 A* 有解
+[PASS] 优先级优于贪心基线
+[PASS] 出入库次序 A* 有解
+[PASS] 出入库优于贪心基线
+[PASS] process_plan.csv 已生成
+[PASS] schedule.csv 已生成
+[PASS] warehouse.csv 已生成
+
+验证合计：11/11 项通过
+结论：全部通过

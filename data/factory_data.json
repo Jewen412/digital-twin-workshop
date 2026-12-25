@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "source": "fallback",
+    "device_count": 8,
+    "description": "数字孪生车间工厂布局：4 CNC + 1 CMM + 原料缓冲 + 成品输送 + 仓储"
+  },
+  "stations": [
+    {
+      "id": "CNC-01",
+      "kind": "cnc",
+      "x": 10.0,
+      "y": 10.0,
+      "sensors": ["temperature", "vibration", "status"]
+    },
+    {
+      "id": "CNC-02",
+      "kind": "cnc",
+      "x": 25.0,
+      "y": 10.0,
+      "sensors": ["temperature", "vibration", "status"]
+    },
+    {
+      "id": "CNC-03",
+      "kind": "cnc",
+      "x": 10.0,
+      "y": 25.0,
+      "sensors": ["temperature", "vibration", "status"]
+    },
+    {
+      "id": "CNC-04",
+      "kind": "cnc",
+      "x": 25.0,
+      "y": 25.0,
+      "sensors": ["temperature", "vibration", "status"]
+    },
+    {
+      "id": "CMM-01",
+      "kind": "cmm",
+      "x": 40.0,
+      "y": 17.5,
+      "sensors": ["temperature", "status"]
+    },
+    {
+      "id": "RAW-01",
+      "kind": "raw_buffer",
+      "x": 5.0,
+      "y": 40.0,
+      "sensors": ["status"]
+    },
+    {
+      "id": "FIN-01",
+      "kind": "finished_belt",
+      "x": 40.0,
+      "y": 40.0,
+      "sensors": ["status"]
+    },
+    {
+      "id": "WH-01",
+      "kind": "warehouse",
+      "x": 55.0,
+      "y": 17.5,
+      "sensors": ["status"]
+    }
+  ]
+}

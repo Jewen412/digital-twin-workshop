@@ -1,0 +1,82 @@
+# 数字孪生车间 Capstone3 工程骨架
+
+面向《中国制造 2025》数字孪生车间：A* 优化工艺路径 / 加工优先级 / 出入库次序，
+MQTT 仿真传感器数据流，实时仪表板，告警联动重优化。
+
+## 一、目录结构
+
+```
+digital_twin_workshop/
+├── config/                  # （可选）工厂布局 DXF 放这里
+├── data/                    # 运行生成的 JSON / CSV 交付物
+├── reports/                 # validation_report.txt
+├── docs/
+│   ├── 01_评分与交付物解读清单.md
+│   └── 02_四人分工与制作计划.md
+├── scripts/
+│   ├── config.py            # 全局配置
+│   ├── models.py            # 工单/工序/设备/传感器模型
+│   ├── csv_io.py            # 统一 CSV 读写
+│   ├── dxf_extract.py       # DXF 工厂数据提取 -> factory_data.json
+│   ├── scheduler.py         # 可行性检查 + 贪心基线
+│   ├── astar.py             # 通用 A* 搜索框架
+│   ├── process_optimize.py  # 工艺路径优化 -> process_plan.csv
+│   ├── priority_optimize.py # 加工优先级优化 -> schedule.csv
+│   ├── warehouse_optimize.py# 出入库次序优化 -> warehouse_sequence.csv
+│   ├── mqtt_simulator.py    # MQTT 数据模拟器（发布）
+│   ├── mqtt_handler.py      # MQTT 订阅与分类（写 sensor_log.csv）
+│   ├── monitor.py           # 告警检测与受影响设备识别
+│   ├── replan.py            # 禁用设备 + 三类重优化 -> replan_log.csv
+│   ├── dashboard.py         # Flask + matplotlib 实时仪表板
+│   ├── validation_report.py# 生成 validation_report.txt
+│   └── run_digital_twin.py  # 集成入口（一键启动 + 优雅关闭）
+├── requirements.txt
+└── README.md
+```
+
+## 二、环境准备
+
+```powershell
+# 建议 Python 3.10+（当前 3.13 已验证）
+pip install -r requirements.txt
+```
+
+## 三、运行方式
+
+### 1. 只跑验证（生成 validation_report.txt 与三份优化 CSV）
+```powershell
+python scripts/validation_report.py
+```
+
+### 2. 一键启动全流程（提取 + 优化 + MQTT + 监控 + 仪表板）
+```powershell
+python scripts/run_digital_twin.py
+```
+启动后浏览器访问：http://127.0.0.1:5000 （布局 + 趋势 + 工单进度）
+
+### 3. 离线 / 在线模式
+- 离线（默认，`config.py` 中 `USE_LOCAL_MOCK=True`）：不依赖真实 MQTT broker，数据走内存，便于演示与评分。
+- 在线：把 `USE_LOCAL_MOCK` 改为 `False`，并在 `config.py` 配置真实 broker 地址/端口。
+
+## 四、交付物对照
+
+| 文件 | 生成位置 | 由哪个脚本生成 |
+|---|---|---|
+| factory_data.json | data/ | dxf_extract.py |
+| process_plan.csv | data/ | process_optimize.py |
+| schedule.csv | data/ | priority_optimize.py |
+| warehouse_sequence.csv | data/ | warehouse_optimize.py |
+| sensor_log.csv | data/ | mqtt_handler.py |
+| replan_log.csv | data/ | monitor.py / replan.py |
+| validation_report.txt | reports/ | validation_report.py |
+| digital_twin_demo.mp4 | 根目录 | 仪表板 30 秒录屏（待补） |
+| Capstone3_Report.pdf | 根目录 | 结业报告（待补） |
+| Peer_Review_Form.md | 根目录 | 同行评审（待补） |
+
+## 五、待补工作（见 docs/02）
+
+1. 四人真实姓名替换"成员1–4"；
+2. 接入真实工厂布局 DXF（放入 config/ 或 data/）；
+3. 仪表板三态截图 + 30 秒录屏；
+4. 结业报告 PDF（章节 + 架构图 + 截图）；
+5. 同行评审表。
