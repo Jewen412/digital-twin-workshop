@@ -28,6 +28,7 @@ digital_twin_workshop/
 │   ├── monitor.py           # 告警检测与受影响设备识别
 │   ├── replan.py            # 禁用设备 + 三类重优化 -> replan_log.csv
 │   ├── dashboard.py         # Flask + matplotlib 实时仪表板
+│   ├── generate_layout_dxf.py# 生成标准样例工厂布局 DXF（占位真实图纸）
 │   ├── validation_report.py# 生成 validation_report.txt
 │   └── run_digital_twin.py  # 集成入口（一键启动 + 优雅关闭）
 ├── requirements.txt
@@ -47,6 +48,12 @@ pip install -r requirements.txt
 ```powershell
 python scripts/validation_report.py
 ```
+
+### 1.1 生成 / 替换工厂布局 DXF
+```powershell
+python scripts/generate_layout_dxf.py   # 生成 config/factory_layout.dxf（占位）
+```
+拿到真实图纸后，把 DXF 放入 `config/` 或 `data/`（命名 `factory_layout.dxf`）即可被 `dxf_extract.py` 自动读取。
 
 ### 2. 一键启动全流程（提取 + 优化 + MQTT + 监控 + 仪表板）
 ```powershell
@@ -76,7 +83,7 @@ python scripts/run_digital_twin.py
 ## 五、待补工作（见 docs/02）
 
 1. 四人分工已落实：黄伟翔、张亚鹏、裴锦龙、凌啸宇（详见 docs/02）；
-2. 接入真实工厂布局 DXF（放入 config/ 或 data/）；
+2. 工厂布局 DXF 接入：已用 `generate_layout_dxf.py` 生成占位样例并跑通提取链路；拿到真实图纸后替换同名 DXF 即可；
 3. 仪表板三态截图 + 30 秒录屏；
 4. 结业报告 PDF（章节 + 架构图 + 截图）；
 5. 同行评审表。
